@@ -1,0 +1,4 @@
+__pycache__/
+*_demo.json
+backtest.png
+backtest_equity.csv

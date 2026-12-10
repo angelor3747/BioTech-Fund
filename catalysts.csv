@@ -1,0 +1,10 @@
+ticker,date,event
+# Add one line per catalyst: ticker, date (YYYY-MM-DD), what it is.
+# Lines starting with # are ignored. Delete the # to use a line.
+# Upcoming events cap that stock at 4% of the fund.
+# Past events feed the "events" study (how stocks moved around them).
+# Where to find dates: company press releases and investor pages,
+# FDA advisory committee calendar, ClinicalTrials.gov.
+# Example format (NOT real dates):
+# ABCD,2027-03-15,PDUFA decision for drug X
+# WXYZ,2027-02-01,Phase 3 topline readout
