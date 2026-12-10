@@ -125,11 +125,13 @@ def load_catalysts(path=CATALYST_FILE, demo=False, tickers=None, dates=None):
     """CSV with columns: ticker,date,event. Lines starting with # are ignored."""
     if demo:
         return demo_catalysts(tickers, dates)
+    empty = pd.DataFrame({"ticker": pd.Series(dtype=str), "date": pd.Series(dtype="datetime64[ns]"),
+                          "event": pd.Series(dtype=str)})
     if not os.path.exists(path):
-        return pd.DataFrame(columns=["ticker", "date", "event"])
+        return empty
     df = pd.read_csv(path, comment="#", skipinitialspace=True)
     if df.empty:
-        return pd.DataFrame(columns=["ticker", "date", "event"])
+        return empty
     df["ticker"] = df["ticker"].str.upper().str.strip()
     df["date"] = pd.to_datetime(df["date"], errors="coerce")
     return df.dropna(subset=["date"])
