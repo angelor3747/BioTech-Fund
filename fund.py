@@ -203,7 +203,8 @@ def value_signals(fund):
     ev = (f["mcap"] - f["cash"] + f["debt"]).clip(lower=0.05 * f["mcap"])
     f["sales_to_ev"] = f["revenue"] / ev
     burn = (-f["fcf"]).where(f["fcf"] < 0)
-    f["runway_years"] = (f["cash"] / burn).where(burn.notna(), 10.0).clip(upper=10)
+    runway = (f["cash"] / burn).where(burn.notna(), 10.0)          # profitable -> 10y+
+    f["runway_years"] = runway.where(f["fcf"].notna() & f["cash"].notna()).clip(upper=10)
     return f[["net_cash_to_mcap", "sales_to_ev", "runway_years"]]
 
 
@@ -533,7 +534,7 @@ def dashboard(args, cfg=CONFIG):
 
     scr_rows = "".join(
         f"<tr><td>{e(t)}</td><td>{r.score:.2f}</td><td class='{cls(r.momentum)}'>{pct(r.momentum)}</td>"
-        f"<td>{'10y+' if r.runway_years >= 10 else f'{r.runway_years:.1f}y'}</td>"
+        f"<td>{'?' if pd.isna(r.runway_years) else '10y+' if r.runway_years >= 10 else f'{r.runway_years:.1f}y'}</td>"
         f"<td>{pd.Timestamp(r.next_catalyst).strftime('%b %d') if isinstance(r.next_catalyst, str) else ''}</td>"
         f"<td>{pct(r.target_weight, False) if r.target_weight else '–'}</td></tr>"
         for t, r in df.head(25).iterrows())
